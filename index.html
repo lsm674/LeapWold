@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeapWold - Futuristic Tech Company</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts - Orbitron & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d9ff;
+            --deep-blue: #0066cc;
+            --light-blue: #00a8ff;
+            --dark-bg: #0a1a2a;
+            --card-bg: #112240;
+            --text-light: #e6f1ff;
+            --text-gray: #a8b2d1;
+            --gradient-1: linear-gradient(135deg, #00d9ff 0%, #0066cc 100%);
+            --gradient-2: linear-gradient(135deg, #00a8ff 0%, #0066cc 100%);
+            --box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+            --box-shadow-neon: 0 0 30px rgba(0, 217, 255, 0.5);
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            outline: none;
+            border: none;
+            transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+            scroll-padding-top: 5.5rem;
+            scroll-behavior: smooth;
+            background: var(--dark-bg);
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        section {
+            padding: 5rem 9%;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .heading {
+            text-align: center;
+            color: var(--text-light);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            padding-bottom: 3rem;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .heading span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .heading::after {
+            content: '';
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        .btn {
+            margin-top: 1rem;
+            display: inline-block;
+            font-size: 1.7rem;
+            color: var(--dark-bg);
+            background: var(--gradient-1);
+            border-radius: .5rem;
+            cursor: pointer;
+            padding: 1rem 3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-neon);
+            letter-spacing: 2px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 26, 42, 0.95);
+            padding: 1.5rem 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        header .logo {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        header .navbar a {
+            font-size: 1.6rem;
+            border-radius: .5rem;
+            padding: .8rem 1.8rem;
+            color: var(--text-gray);
+            font-weight: 500;
+            position: relative;
+            margin: 0 0.5rem;
+        }
+
+        header .navbar a.active,
+        header .navbar a:hover {
+            color: var(--text-light);
+        }
+
+        header .navbar a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s;
+        }
+
+        header .navbar a.active::before,
+        header .navbar a:hover::before {
+            width: 80%;
+        }
+
+        header .icons i {
+            cursor: pointer;
+            margin-left: 1rem;
+            height: 4.5rem;
+            line-height: 4.5rem;
+            width: 4.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--text-light);
+            border-radius: 50%;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        header .icons i:hover {
+            color: var(--neon-blue);
+            background: rgba(0, 217, 255, 0.2);
+            transform: translateY(-3px);
+            border-color: var(--neon-blue);
+        }
+
+        header .icons #menu-btn {
+            display: none;
+        }
+
+        /* 语言切换器 */
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            margin-right: 2rem;
+            background: rgba(0, 217, 255, 0.1);
+            border-radius: 2rem;
+            padding: 0.3rem;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            margin: 0 0.2rem;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-gray);
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--gradient-1);
+            color: var(--dark-bg);
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+        }
+
+        /* 介绍视频区域 */
+        .video-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 8rem;
+            overflow: hidden;
+            background: var(--dark-bg);
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 120rem;
+            background: rgba(17, 34, 64, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            box-shadow: var(--box-shadow-neon);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-title {
+            text-align: center;
+            padding: 2rem 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--text-light);
+            background: linear-gradient(135deg, rgba(17, 34, 64, 1), rgba(10, 26, 42, 1));
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .video-title span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .video-player {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Menu Section */
+        .menu .box-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 3rem;
+        }
+
+        .menu .box-container .box {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .menu .box-container .box:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-neon);
+            border-color: var(--neon-blue);
+        }
+
+        .menu .box-container .box .image {
+            height: 25rem;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .menu .box-container .box .image img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu .box-container .box:hover .image img {
+            transform: scale(1.1);
+        }
+
+        .menu .box-container .box .content {
+            padding: 2.5rem;
+        }
+
+        .menu .box-container .box .content .stars {
+            padding-bottom: 1rem;
+        }
+
+        .menu .box-container .box .content .stars i {
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+        }
+
+        .menu .box-container .box .content h3 {
+            color: var(--text-light);
+            font-size: 2.2rem;
+            margin: 1rem 0;
+        }
+
+        .menu .box-container .box .content p {
+            color: var(--text-gray);
+            font-size: 1.6rem;
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        /* About Section */
+        .about .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about .row .image {
+            flex: 1 1 45rem;
+        }
+
+        .about .row .image img {
+            width: 100%;
+            border-radius: 1rem;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .about .row .content {
+            flex: 1 1 45rem;
+        }
+
+        .about .row .content h3 {
+            color: var(--text-light);
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .about .row .content p {
+            color: var(--text-gray);
+            font-size: 1.6rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials .testimonial-slider .slide {
+            text-align: center;
+            padding: 4rem 3rem;
+            margin: 2rem 0;
+            background: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .testimonials .testimonial-slider .slide:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+        }
+
+        /* Contact Section - 简化为三个联系项 */
+        .contact .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .contact .row .contact-info {
+            flex: 1 1 100%;
+            text-align: center;
+        }
+
+        .contact .row .contact-info h3 {
+            font-size: 3.5rem;
+            color: var(--text-light);
+            padding-bottom: 2rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .contact .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact .contact-item {
+            padding: 2.5rem;
+            background: rgba(0, 217, 255, 0.05);
+            border-radius: 1rem;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+            min-height: 20rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: var(--box-shadow-neon);
+        }
+
+        .contact .contact-item i {
+            font-size: 3.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact .contact-item h4 {
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .contact .contact-item p {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact .contact-item a {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--card-bg);
+            padding-top: 5rem;
+            position: relative;
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-1);
+        }
+
+        .footer .box-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer .box-container .box h3 {
+            padding: 1rem 0;
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer .box-container .box p {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer .box-container .box a {
+            display: block;
+            padding: 1rem 0;
+            font-size: 1.5rem;
+            color: var(--text-gray);
+        }
+
+        .footer .box-container .box a:hover {
+            color: var(--neon-blue);
+        }
+
+        .footer .box-container .box .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer .box-container .box .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--text-light);
+            font-size: 1.8rem;
+        }
+
+        .footer .box-container .box .social-icons a:hover {
+            background: var(--neon-blue);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        .footer .credit {
+            text-align: center;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+            font-size: 1.6rem;
+            color: var(--text-gray);
+            padding: 2rem;
+            padding-top: 3rem;
+            margin-top: 3rem;
+        }
+
+        .footer .credit span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 991px) {
+            html {
+                font-size: 55%;
+            }
+
+            header {
+                padding: 1.5rem 2rem;
+            }
+
+            section {
+                padding: 3rem;
+            }
+
+            .video-container {
+                max-width: 90rem;
+            }
+
+            .contact .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .icons #menu-btn {
+                display: inline-block;
+            }
+
+            header .navbar {
+                position: absolute;
+                top: 100%;
+                right: -100%;
+                background: var(--card-bg);
+                width: 30rem;
+                height: calc(100vh - 8rem);
+                transition: 0.3s;
+            }
+
+            header .navbar.active {
+                right: 0;
+            }
+
+            header .navbar a {
+                display: block;
+                margin: 1rem;
+                padding: 1rem;
+                text-align: center;
+                font-size: 2rem;
+            }
+
+            .language-switcher {
+                display: none;
+            }
+
+            .video-container {
+                max-width: 70rem;
+            }
+
+            .video-title {
+                font-size: 2.5rem;
+            }
+
+            .contact .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            html {
+                font-size: 50%;
+            }
+
+            .menu .box-container {
+                grid-template-columns: 1fr;
+            }
+
+            .video-container {
+                max-width: 100%;
+                border-radius: 1rem;
+            }
+
+            .video-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <a href="#" class="logo">LeapWold</a>
+        <nav class="navbar">
+            <a href="#video-section" class="active" data-i18n="home">Home</a>
+            <a href="#menu" data-i18n="menu">Products</a>
+            <a href="#about" data-i18n="about">About</a>
+            <a href="#testimonials" data-i18n="testimonials">Reviews</a>
+            <a href="#contact" data-i18n="contact">Contact</a>
+        </nav>
+        <div class="language-switcher">
+            <button class="lang-btn active" id="lang-en">EN</button>
+            <button class="lang-btn" id="lang-zh">中文</button>
+        </div>
+        <div class="icons">
+            <div class="fas fa-bars" id="menu-btn"></div>
+        </div>
+    </header>
+
+    <!-- 介绍视频区域（核心修改：删默认封面，适配本地视频） -->
+    <section class="video-section" id="video-section">
+        <div class="video-container">
+            <div class="video-title">
+                <span>介绍视频</span>
+            </div>
+            <!-- 视频播放核心：仅保留mp4（最兼容），删默认封面，保证加载你的视频首帧 -->
+            <video class="video-player" controls>
+                <source src="image/介绍视频.mp4" type="video/mp4">
+                你的浏览器不支持HTML5视频播放，请升级浏览器后重试！
+            </video>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <h1 class="heading"> <span data-i18n="menuHeading">Our Products</span> </h1>
+        <div class="box-container">
+            <!-- Product 1 -->
+            <div class="box">
+                <div class="image">
+                    <img src="image/zyy主图3.png" width="1440" height="1440" alt="ZyY Black Edition">
+                </div>
+                <div class="content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-i18n="item1Title">Tech Device Alpha</h3>
+                    <p data-i18n="item1Desc">Advanced technological device with cutting-edge features and innovative design for modern professionals.</p>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="box">
+                <div class="image">
+                    <img src="image/御.png" width="1440" height="1440" alt="Yu Series Mouse Pad">
+                </div>
+                <div class="content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-i18n="item2Title">Smart Watch Pro</h3>
+                    <p data-i18n="item2Desc">Premium smartwatch with health monitoring features, long battery life, and elegant design for daily wear.</p>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="box">
+                <div class="image">
+                    <img src="image/zyy主图4.png" width="1440" height="1440" alt="ZyY Pink Edition">
+                </div>
+                <div class="content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-i18n="item3Title">Wireless Earbuds</h3>
+                    <p data-i18n="item3Desc">High-quality wireless earbuds with noise cancellation, crystal clear sound, and comfortable fit.</p>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="box">
+                <div class="image">
+                    <img src="image/澜.jpg" width="5457" height="3638" alt="Lan Series Mouse Pad">
+                </div>
+                <div class="content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-i18n="item4Title">VR Headset</h3>
+                    <p data-i18n="item4Desc">Immersive virtual reality headset for gaming and experiences with high-resolution display and 3D audio.</p>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="box">
+                <div class="image">
+                    <img src="image/澜new.png" width="5457" height="3638" alt="Lan NEW Series Mouse Pad">
+                </div>
+                <div class="content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-i18n="item5Title">Drone Pro</h3>
+                    <p data-i18n="item5Desc">Professional drone with 4K camera, advanced flight controls, and long-range transmission capabilities.</p>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="box">
+                <div class="image">
+                    <img src="image/隆.png" width="1440" height="1440" alt="Long Series Mouse Pad">
+                </div>
+                <div class="content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-i18n="item6Title">Smart Home Hub</h3>
+                    <p data-i18n="item6Desc">Central control hub for smart home devices with voice control, automation, and security features.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h1 class="heading"> <span data-i18n="aboutHeading">About Us</span> </h1>
+        <div class="row">
+            <div class="image">
+                <img src="image/商标.jpg" width="1280" height="380" alt="LeapWold Logo">
+            </div>
+            <div class="content">
+                <h3 data-i18n="aboutTitle">Leading the Future of Technology</h3>
+                <p data-i18n="aboutDesc1">LeapWold is at the forefront of technological innovation, dedicated to creating products that push the boundaries of what's possible. Our team of engineers and designers work tirelessly to bring futuristic concepts to reality.</p>
+                <p data-i18n="aboutDesc2">Founded with a vision to bridge the gap between imagination and reality, we combine cutting-edge technology with elegant design to deliver exceptional user experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h1 class="heading"> <span data-i18n="testimonialHeading">Customer Reviews</span> </h1>
+        <div class="swiper testimonial-slider">
+            <div class="swiper-wrapper">
+                <!-- Review 1 -->
+                <div class="swiper-slide slide">
+                    <p data-i18n="review1">"The quality of LeapWold products is unmatched! Their technology has completely transformed how I work and play."</p>
+                    <div class="user">
+                        <img src="image/好评1.jpg" width="80" height="65" alt="Customer Review 1">
+                        <div class="user-info">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="swiper-slide slide">
+                    <p data-i18n="review2">"Incredible innovation and exceptional customer service. The futuristic design is simply mind-blowing!"</p>
+                    <div class="user">
+                        <img src="image/好评2.jpg" width="80" height="65" alt="Customer Review 2">
+                        <div class="user-info">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - 简化为三个联系项 -->
+    <section class="contact" id="contact">
+        <h1 class="heading"> <span data-i18n="contactHeading">Contact Us</span> </h1>
+        <div class="row">
+            <div class="contact-info">
+                <p data-i18n="contactDesc">We'd love to hear from you! Here are the best ways to reach us:</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="fab fa-tiktok"></i>
+                        <h4 data-i18n="tiktokTitle">TikTok</h4>
+                        <p data-i18n="tiktokDesc">Follow us for latest updates and products</p>
+                        <a href="https://tiktok.com/@leapwold" target="_blank" data-i18n="tiktokHandle">@leapwold</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4 data-i18n="addressTitle">Address</h4>
+                        <p data-i18n="addressDesc">Visit our headquarters</p>
+                        <span data-i18n="address">3rd Floor, ESTPARK, No. 127 Qingyang North Road, Qinglong Street, Tianning District, Changzhou, Jiangsu Province</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <h4 data-i18n="hoursTitle">Business Hours</h4>
+                        <p data-i18n="hoursDesc">When we're available</p>
+                        <span data-i18n="hours">Mon-Sun: 9AM-6PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3 data-i18n="companyName">LeapWold</h3>
+                <p data-i18n="footerDesc">Leading the future of technology with innovative products and solutions.</p>
+                <div class="social-icons">
+                    <a href="https://tiktok.com/@leapwold" target="_blank" class="fab fa-tiktok"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                    <a href="#" class="fab fa-linkedin"></a>
+                </div>
+            </div>
+            
+            <div class="box">
+                <h3 data-i18n="quickLinks">Quick Links</h3>
+                <a href="#video-section" data-i18n="home">Home</a>
+                <a href="#menu" data-i18n="menu">Products</a>
+                <a href="#about" data-i18n="about">About</a>
+                <a href="#testimonials" data-i18n="testimonials">Reviews</a>
+                <a href="#contact" data-i18n="contact">Contact</a>
+            </div>
+            
+            <div class="box">
+                <h3 data-i18n="contactInfo">Contact Info</h3>
+                <p><i class="fab fa-tiktok"></i> <span data-i18n="tiktokHandle">@leapwold</span></p>
+                <p><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">3rd Floor, ESTPARK, No. 127 Qingyang North Road, Qinglong Street, Tianning District, Changzhou, Jiangsu Province</span></p>
+                <p><i class="fas fa-clock"></i> <span data-i18n="hours">Mon-Sun: 9AM-6PM</span></p>
+            </div>
+        </div>
+        
+        <div class="credit">
+            <span data-i18n="copyright">© 2024 LeapWold Technologies. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <!-- 自定义脚本 -->
+    <script>
+        // 语言包定义
+        const translations = {
+            en: {
+                home: "Home",
+                menu: "Products",
+                about: "About",
+                testimonials: "Reviews",
+                contact: "Contact",
+                heroText: "Experience the future of technology with our innovative products and solutions. Where imagination meets innovation.",
+                exploreProducts: "Explore Products",
+                menuHeading: "Our Products",
+                item1Title: "ZyY Black Edition",
+                item1Desc: "Tangzhou ZyY [Flame] gaming mouse pad for FPS games: Delta, APEX, Valorant, PUBG",
+                item2Title: "Yu",
+                item2Desc: "[Yu] series gaming mouse pad for FPS games: Naraka Bladepoint, Delta, Valorant",
+                item3Title: "ZyY Pink Edition",
+                item3Desc: "Tangzhou ZyY [Flame] gaming mouse pad for FPS games: Delta, APEX, Valorant, PUBG",
+                item4Title: "Lan",
+                item4Desc: "[Lan] gaming mouse pad with textured surface for FPS games: CF, Delta, Valorant",
+                item5Title: "Lan Series Obsidian Black & Hermes Orange",
+                item5Desc: "[Lan NEW] gaming mouse pad with textured surface for FPS games: CF, Delta, Valorant",
+                item6Title: "Long",
+                item6Desc: "[Long] gaming mouse pad for FPS games: Naraka Bladepoint, Valorant, Delta, CS:GO",
+                aboutHeading: "About Us",
+                aboutTitle: "LeapWold | A Gaming Peripheral Brand Born for Esports Players",
+                aboutDesc1: "LeapWold is at the forefront of technological innovation, dedicated to creating products that push the boundaries of what's possible. Our team of engineers and designers work tirelessly to bring futuristic concepts to reality.",
+                aboutDesc2: "Our product line is diverse, ranging from the [Lan NEW] series textured mouse pads tailored for FPS games, to the [Yu] and [Long] series that combine Chinese design aesthetics with precise control, and the Tangzhou Bailan [Feather] series that offers both visual appeal and great feel. Each product embodies our deep understanding of the esports experience.",
+                testimonialHeading: "Customer Reviews",
+                review1: "Fast shipping, beautiful packaging, soft material, excellent feel, non-slip base, smooth surface!",
+                review2: "Packaging has a sense of ceremony, anti-slip base has a honeycomb pattern, it's definitely high-tech!",
+                contactHeading: "Contact Us",
+                contactSubtitle: "Get In Touch",
+                contactDesc: "We'd love to hear from you! Here are the best ways to reach us:",
+                tiktokTitle: "TikTok",
+                tiktokDesc: "Follow us for latest updates and products",
+                tiktokHandle: "LeapWold",
+                addressTitle: "Address",
+                addressDesc: "Visit our headquarters",
+                address: "3rd Floor, ESTPARK, No. 127 Qingyang North Road, Qinglong Street, Tianning District, Changzhou, Jiangsu Province",
+                hoursTitle: "Business Hours",
+                hoursDesc: "When we're available",
+                hours: "Mon-Sun: 9AM-6PM",
+                companyName: "LeapWold",
+                footerDesc: "Leading the future of technology with innovative products and solutions.",
+                quickLinks: "Quick Links",
+                contactInfo: "Contact Info",
+                copyright: "© 2024 LeapWold Technologies. All rights reserved."
+            },
+            zh: {
+                home: "首页",
+                menu: "产品",
+                about: "关于我们",
+                testimonials: "客户评价",
+                contact: "联系我们",
+                heroText: "体验我们创新产品和解决方案带来的科技未来。想象与创新的交汇点。",
+                exploreProducts: "探索产品",
+                menuHeading: "我们的产品",
+                item1Title: "zyy联名黑色款",
+                item1Desc: "棠舟zyy【炎】电竞鼠标垫FPS三角洲APEX瓦PUBG",
+                item2Title: "御",
+                item2Desc: "【御】系列电竞游戏鼠标垫fps专用中性 永劫无间三角洲无畏契约",
+                item3Title: "zyy联名粉色款",
+                item3Desc: "棠舟zyy【炎】电竞鼠标垫FPS三角洲APEX瓦PUBG",
+                item4Title: "澜",
+                item4Desc: "【澜】电竞鼠标垫乱纹FPS游戏专用cF三角洲无畏契约瓦电竞垫",
+                item5Title: "澜系列曜石黑和爱马仕橙",
+                item5Desc: "【澜NEW】电竞鼠标垫乱纹FPS游戏专用cF三角洲无畏契约瓦电竞垫",
+                item6Title: "隆",
+                item6Desc: "【隆】电竞鼠标垫FPS游戏专用控制永劫无间无畏契约三角洲csgo",
+                aboutHeading: "关于我们",
+                aboutTitle: "另界LeapWold | 为电竞玩家而生的外设品牌",
+                aboutDesc1: "LeapWold处于技术创新的前沿，致力于创造突破可能边界的产品。我们的工程师和设计师团队不知疲倦地工作，将未来概念变为现实。",
+                aboutDesc2: "我们的产品线丰富多样，从为FPS游戏量身打造的【澜NEW】系列乱纹鼠标垫，到融合国风设计与精准操控的【御】【隆】系列，再到颜值与手感兼备的棠舟白岚【羽】系列，每一款产品都凝聚着我们对电竞体验的深刻理解。",
+                testimonialHeading: "客户评价",
+                review1: "发货快，包装精美，材料柔软，手感好，地面防滑，正面丝滑！",
+                review2: "包装很有仪式感，防滑底是蜂窝状的，一看就是科技狠活！",
+                contactHeading: "联系我们",
+                contactDesc: "我们很乐意听到您的消息！以下是联系我们最好的方式：",
+                tiktokTitle: "抖音",
+                tiktokDesc: "关注我们获取最新动态和产品信息",
+                tiktokHandle: "另界LeapWold",
+                addressTitle: "地址",
+                addressDesc: "访问我们的总部",
+                address: "江苏省常州市天宁区青龙街道青洋北路127号ESTPARK3楼",
+                hoursTitle: "营业时间",
+                hoursDesc: "我们何时有空",
+                hours: "周一至周日：上午9点-下午6点",
+                companyName: "LeapWold",
+                footerDesc: "以创新产品和解决方案引领科技未来。",
+                quickLinks: "快速链接",
+                contactInfo: "联系信息",
+                copyright: "© 2024 LeapWold 科技有限公司。保留所有权利。"
+            }
+        };
+
+        let currentLang = 'en';
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const translation = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translation[key]) element.textContent = translation[key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.id === `lang-${lang}`) btn.classList.add('active');
+            });
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            changeLanguage(savedLang);
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.id === 'lang-en' ? 'en' : 'zh';
+                    if (lang !== currentLang) changeLanguage(lang);
+                });
+            });
+
+            const menuBtn = document.getElementById('menu-btn');
+            const navbar = document.querySelector('.navbar');
+            menuBtn.addEventListener('click', () => {
+                navbar.classList.toggle('active');
+                menuBtn.classList.toggle('fa-times');
+            });
+            window.addEventListener('scroll', () => {
+                navbar.classList.remove('active');
+                menuBtn.classList.remove('fa-times');
+            });
+        });
+    </script>
+</body>
+</html>
